@@ -1,1 +1,1 @@
-1.maps
+*[1.maps](https://github.com/Physwf/physwf-c-lab/wiki/maps)
