@@ -6,7 +6,7 @@
 * 通过Bump map得到幅度值，用该值乘以normal和一个控制总体幅度的系数(0-1之间),把结果同normal相加，得到干扰之后的normal，并用这个normal来进行光照计算。
 
 ```c
-float4 bump       = tex2D(bumpMap,Input.TexCoords);`
+float4 bump       = tex2D(bumpMap,Input.TexCoords);
 float amp         = (bump.z - 0.5f) * 0.1;
 float4 bumpNormal += Input.Normal * amp;
 ```
