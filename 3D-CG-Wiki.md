@@ -1,1 +1,1 @@
-* [1.mapping](https://github.com/Physwf/physwf-c-lab/wiki/maps)
+* [1.texture mapping](https://github.com/Physwf/physwf-c-lab/wiki/maps)
