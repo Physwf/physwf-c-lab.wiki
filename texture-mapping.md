@@ -7,6 +7,6 @@
 
 `float4 bump       = tex2D(bumpMap,Input.TexCoords);`
 
-`float offsetNormal = bump.z - 0.5f;`
+`float amp         = (bump.z - 0.5f) * 0.1;`
 
-`Input.Normal       += Input.Normal*offsetNormal * 0.1;`
+`float4 bumpNormal += Input.Normal * amp;`
