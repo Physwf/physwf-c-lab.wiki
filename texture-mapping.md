@@ -8,5 +8,5 @@
 ```HLSL
 float4 bump       = tex2D(bumpMap,Input.TexCoords);
 float amp         = (bump.z - 0.5f) * 0.1;
-float4 bumpNormal += Input.Normal * amp;
+float4 bumpNormal += Input.Normal * (1 + amp);
 ```
