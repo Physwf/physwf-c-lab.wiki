@@ -16,6 +16,7 @@ float4 bumpNormal = Input.Normal * (1 + amp);
 * 由于光照需要基于同一空间进行计算，所以对texture空间的normal map，需要一个新的空间转换。通常，我们将其他空间的信息变换到texture空间，这样可以避免per pixel的normal变换，节省了大量计算。为了变换到texture空间，我们需要在每个顶点建立space basis，通常用顶点normal，binormal和tangent构建这个basis。
 
 ```HLSL
+   //Vertex Shader
    //transform to view space
    float3 vPosition   = mul ( Input.Position, matView );
    float3 vNormal     = mul ( Input.Normal, matView );//basis x
@@ -32,4 +33,9 @@ float4 bumpNormal = Input.Normal * (1 + amp);
    tLight.x      = dot ( vLightPosition, vTangent );
    tLight.y      = dot ( vLightPosition, vBinormal );
    tLight.z      = dot ( vLightPosition, vNormal );
+```
+```HLSL
+   //Pixel Shader
+   float3 vNormal   = tex2D( sNormal, Input.Tex ).xyz * 2 - 1.0f;//bais
+   vNormal          = normalize (vNormal);
 ```
