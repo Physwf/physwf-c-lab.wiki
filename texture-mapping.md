@@ -10,3 +10,7 @@ float4 bump       = tex2D(bumpMap,Input.TexCoords);
 float amp         = (bump.z - 0.5f) * 0.1;
 float4 bumpNormal = Input.Normal * (1 + amp);
 ```
+### Normal mapping
+* normal map是像素级别的normal信息，从而可以在像素级别上控制反射效果。
+* Normal map可以根据物体表面的高度信息或者high resolution的模型表面来计算得到。Normal map存储的normal可以基于模型空间或者基于texture空间。对于不会形变(deform)的物体来说通常是前者，而对骨骼动画之类的deform物体则是后者。
+* 由于光照需要基于同一空间进行计算，所以对texture空间的normal map，需要一个新的空间转换。通常，我们将其他空间的信息变换到texture空间，这样可以避免per pixel的normal变换，节省了大量计算。为了变换到texture空间，我们需要在每个顶点建立space basis，通常用顶点normal，binormal和tangent构建这个basis。
