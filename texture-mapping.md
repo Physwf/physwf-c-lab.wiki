@@ -56,4 +56,4 @@ float4 bumpNormal = Input.Normal * (1 + amp);
    float3 vNormal = normalize( tex2D( sNormalMap, palxTex).xyz * 2 - 1.0f);
 ```
 
-## Diffuse mapping/Specular mapping
+## 2.Diffuse mapping/Specular mapping
