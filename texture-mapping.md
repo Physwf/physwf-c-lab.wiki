@@ -40,3 +40,18 @@ float4 bumpNormal = Input.Normal * (1 + amp);
    vNormal          = normalize (vNormal);
 ```
 ### Parallax mapping
+
+* parallax mapping是通过(per-pixel地)干扰texture coords的一种virtual displacement mapping。
+* 干扰量根据材质表面的height map和view vector计算得出:u'= u + tanθu × depth(u,v)。
+* 干扰之后的texture coords被用来进行color/normal map取样。
+
+```HLSL
+   //vertex shader 与 normal mapping一致
+   //Pixel Shader
+   float  fDepth = tex2D( sDepthMap, Input.Tex ).r;
+   float2 deltaTex = fDepth * Input.ViewDir.xy / Input.ViewDir.z  * 0.1f;
+   
+   float2 palxTex = Input.Tex - deltaTex;
+   float4 cColor = tex2D( sColorMap, palxTex );
+   float3 vNormal = normalize( tex2D( sNormalMap, palxTex).xyz * 2 - 1.0f);
+```
