@@ -1,4 +1,4 @@
-## 1.Bump/Parallax/Normal/Displacement mapping
+## 1.Bump/Normal/Parallax/Displacement mapping
 
 ### Bump mapping
 * Bump mapping通过干扰normal的幅度，从而达到视觉上的凹凸效果。
@@ -39,3 +39,4 @@ float4 bumpNormal = Input.Normal * (1 + amp);
    float3 vNormal   = tex2D( sNormal, Input.Tex ).xyz * 2 - 1.0f;//bais
    vNormal          = normalize (vNormal);
 ```
+### Parallax mapping
