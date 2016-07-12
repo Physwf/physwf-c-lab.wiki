@@ -1,3 +1,3 @@
 Welcome to the physwf-c-lab wiki!
 
-* [3D CG Wiki](https://github.com/Physwf/physwf-c-lab/wiki/3D-CG-Wiki)
+* [Classic 3D Rendering](https://github.com/Physwf/physwf-c-lab/wiki/3D-CG-Wiki)
